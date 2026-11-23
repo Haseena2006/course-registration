@@ -1,0 +1,16 @@
+node_modules/
+dist/
+target/
+.env
+.env.*
+!.env.example
+
+.idea/
+.vscode/
+*.iml
+
+*.mv.db
+*.trace.db
+data/
+
+.DS_Store

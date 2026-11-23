@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 190" role="img" aria-label="Algorithmic Problem Solving course illustration">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FBE2EE"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs>
+<rect width="320" height="190" rx="18" fill="url(#g)"/><circle cx="222" cy="176" r="15" fill="#B54E83" opacity="0.15"/><circle cx="253" cy="63" r="18" fill="#B54E83" opacity="0.18"/><circle cx="34" cy="100" r="5" fill="#B54E83" opacity="0.08"/><circle cx="65" cy="137" r="8" fill="#B54E83" opacity="0.12"/><circle cx="96" cy="174" r="11" fill="#B54E83" opacity="0.15"/>
+<path d="M206 30h78v94h-78z" rx="12" fill="white" opacity=".76"/><path d="M219 49h50M219 62h40M219 75h45" stroke="#B54E83" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+<circle cx="242" cy="102" r="14" fill="#B54E83" opacity=".18"/><path d="M234 102l6 6 12-14" fill="none" stroke="#B54E83" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="26" y="28" width="110" height="25" rx="12" fill="#B54E83" opacity=".12"/><text x="39" y="45" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.2" fill="#B54E83">DATA STRUCTURES AND AL</text>
+<text x="28" y="137" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#25243D">Algorithmic Problem Solving</text><text x="28" y="157" font-family="Arial,sans-serif" font-size="10" fill="#6E6B80">COURSEHUB  /  026</text>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 190" role="img" aria-label="Course illustration">
+  <rect width="320" height="190" rx="18" fill="#eee7f7"/>
+  <circle cx="160" cy="85" r="45" fill="#d8c4ee"/>
+  <path d="M130 67h60v43h-60z" rx="5" fill="#fff"/>
+  <path d="M140 79h40M140 89h32M140 99h24" stroke="#8650bd" stroke-width="4" stroke-linecap="round"/>
+  <text x="160" y="155" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#51416c">COURSEHUB</text>
+</svg>
