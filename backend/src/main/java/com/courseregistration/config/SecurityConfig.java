@@ -1,3 +1,4 @@
+
 package com.courseregistration.config;
 
 import com.courseregistration.security.JwtAuthFilter;
@@ -36,55 +37,155 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http, JwtService jwtService, ObjectMapper mapper)
-            throws Exception {
+    public SecurityFilterChain filterChain(
+            HttpSecurity http,
+            JwtService jwtService,
+            ObjectMapper mapper
+    ) throws Exception {
+
         http
                 .csrf(AbstractHttpConfigurer::disable)
+
                 .cors(Customizer.withDefaults())
-                .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+
+                .sessionManagement(session ->
+                        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+                )
+
                 .authorizeHttpRequests(auth -> auth
+
+                        // Allow preflight requests
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+
+                        // Public frontend files
+                        .requestMatchers(
+                                "/",
+                                "/index.html",
+                                "/assets/**",
+                                "/favicon.ico",
+                                "/vite.svg"
+                        ).permitAll()
+
+                        // Authentication endpoints
                         .requestMatchers(HttpMethod.GET, "/api/auth/me").authenticated()
                         .requestMatchers(HttpMethod.PUT, "/api/auth/me").authenticated()
                         .requestMatchers("/api/auth/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/stats", "/api/reviews/featured").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/courses", "/api/courses/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/courses/*/reviews").hasRole("STUDENT")
+
+                        // Public GET APIs
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/stats",
+                                "/api/reviews/featured"
+                        ).permitAll()
+
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/courses",
+                                "/api/courses/**"
+                        ).permitAll()
+
+                        // Student review submission
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/courses/*/reviews"
+                        ).hasRole("STUDENT")
+
+                        // Admin-only APIs
                         .requestMatchers("/api/courses/**").hasRole("ADMIN")
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/api/wishlist/**", "/api/learning/**").hasRole("STUDENT")
-                        .requestMatchers("/api/bookings/**").hasRole("STUDENT")
-                        .anyRequest().authenticated())
-                .exceptionHandling(e -> e
-                        .authenticationEntryPoint((req, res, ex) -> writeError(res, mapper, 401,
-                                "Authentication required or token expired"))
-                        .accessDeniedHandler((req, res, ex) -> writeError(res, mapper, 403,
-                                "You do not have permission to perform this action")))
-                .addFilterBefore(new JwtAuthFilter(jwtService), UsernamePasswordAuthenticationFilter.class);
+
+                        // Student-only APIs
+                        .requestMatchers(
+                                "/api/wishlist/**",
+                                "/api/learning/**",
+                                "/api/bookings/**"
+                        ).hasRole("STUDENT")
+
+                        // All other API endpoints require authentication
+                        .requestMatchers("/api/**").authenticated()
+
+                        // Allow React frontend routes
+                        .anyRequest().permitAll()
+                )
+
+                .exceptionHandling(exception -> exception
+                        .authenticationEntryPoint((req, res, ex) ->
+                                writeError(
+                                        res,
+                                        mapper,
+                                        401,
+                                        "Authentication required or token expired"
+                                )
+                        )
+
+                        .accessDeniedHandler((req, res, ex) ->
+                                writeError(
+                                        res,
+                                        mapper,
+                                        403,
+                                        "You do not have permission to perform this action"
+                                )
+                        )
+                )
+
+                .addFilterBefore(
+                        new JwtAuthFilter(jwtService),
+                        UsernamePasswordAuthenticationFilter.class
+                );
+
         return http.build();
     }
 
     @Bean
     public CorsConfigurationSource corsConfigurationSource(
-            @Value("${app.cors.allowed-origins}") String allowedOrigins) {
+            @Value("${app.cors.allowed-origins}") String allowedOrigins
+    ) {
+
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(Arrays.stream(allowedOrigins.split(",")).map(String::trim)
-                .filter(s -> !s.isEmpty()).toList());
-        config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
-        config.setAllowedHeaders(List.of("Authorization", "Content-Type", "Accept"));
+
+        config.setAllowedOrigins(
+                Arrays.stream(allowedOrigins.split(","))
+                        .map(String::trim)
+                        .filter(s -> !s.isEmpty())
+                        .toList()
+        );
+
+        config.setAllowedMethods(
+                List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
+        );
+
+        config.setAllowedHeaders(
+                List.of("Authorization", "Content-Type", "Accept")
+        );
+
         config.setMaxAge(3600L);
-        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+
+        UrlBasedCorsConfigurationSource source =
+                new UrlBasedCorsConfigurationSource();
+
         source.registerCorsConfiguration("/api/**", config);
+
         return source;
     }
 
-    private static void writeError(jakarta.servlet.http.HttpServletResponse res, ObjectMapper mapper,
-                                   int status, String message) throws java.io.IOException {
+    private static void writeError(
+            jakarta.servlet.http.HttpServletResponse res,
+            ObjectMapper mapper,
+            int status,
+            String message
+    ) throws java.io.IOException {
+
         res.setStatus(status);
         res.setContentType(MediaType.APPLICATION_JSON_VALUE);
-        mapper.writeValue(res.getOutputStream(), Map.of(
-                "timestamp", Instant.now().toString(),
-                "status", status,
-                "message", message));
+
+        mapper.writeValue(
+                res.getOutputStream(),
+                Map.of(
+                        "timestamp", Instant.now().toString(),
+                        "status", status,
+                        "message", message
+                )
+        );
     }
 }
+
